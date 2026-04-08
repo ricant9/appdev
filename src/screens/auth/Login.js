@@ -33,7 +33,7 @@ const Login = () => {
   useEffect(() => {
     if (isAuthenticated) {
       console.log('[SUCCESS] User authenticated successfully, redirecting');
-      navigation.replace(ROUTES.DASHBOARD);
+      // RootNav will handle switching to MainNav with Dashboard
     }
   }, [isAuthenticated, navigation]);
 

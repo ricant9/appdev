@@ -7,13 +7,14 @@ import MainNav from './MainNav';
 const Stack = createStackNavigator();
 
 const RootNav = () => {
-  const { isAuthenticated } = useSelector(state => state.auth);
+  const { isAuthenticated, token, user } = useSelector(state => state.auth);
+  const loggedIn = !!token && !!user && isAuthenticated;
 
-  console.log('RootNav - isAuthenticated:', isAuthenticated);
+  console.log('RootNav - auth:', { isAuthenticated, token, user });
 
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
-      {!isAuthenticated ? (
+      {!loggedIn ? (
         <Stack.Screen name="Auth" component={AuthNav} />
       ) : (
         <Stack.Screen name="Main" component={MainNav} />

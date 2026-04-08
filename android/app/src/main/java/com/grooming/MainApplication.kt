@@ -1,4 +1,4 @@
-package com.kent
+package com.grooming
 
 import android.app.Application
 import com.facebook.react.PackageList

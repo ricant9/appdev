@@ -6,10 +6,12 @@ import rootReducer from './reducers';
 import rootSaga from './sagas';
 
 // Redux Persist config
+// For a strict "login every app open" experience, do NOT persist auth.
+// If you want to keep user logged in, use whitelist: ['auth'].
 const persistConfig = {
   key: 'root',
   storage: AsyncStorage,
-  whitelist: ['auth'], // only auth will be persisted
+  whitelist: [],
 };
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);

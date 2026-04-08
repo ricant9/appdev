@@ -3,6 +3,7 @@ import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigation } from '@react-navigation/native';
 import { LOGOUT } from '../app/reducers/authReducer';
+import NestedCard from '../components/NestedCard';
 
 const HomeScreen = () => {
   const dispatch = useDispatch();
@@ -32,20 +33,29 @@ const HomeScreen = () => {
           <Text style={styles.email}>Email: {user.email}</Text>
         </View>
       )}
-      
-      <TouchableOpacity 
-        style={styles.profileButton}
-        onPress={handleProfilePress}
-      >
-        <Text style={styles.buttonText}>GO TO PROFILE</Text>
-      </TouchableOpacity>
 
-      <TouchableOpacity 
-        style={styles.logoutButton}
-        onPress={handleLogout}
-      >
-        <Text style={styles.buttonText}>LOGOUT</Text>
-      </TouchableOpacity>
+      <NestedCard title="Quick Actions">
+        <NestedCard.Section label="Navigation">
+          <Text>Use this section to group related actions and create nested UI.
+          </Text>
+          <TouchableOpacity
+            style={[styles.profileButton, { marginVertical: 4 }]}
+            onPress={handleProfilePress}
+          >
+            <Text style={styles.buttonText}>Go to Profile</Text>
+          </TouchableOpacity>
+        </NestedCard.Section>
+
+        <NestedCard.Section label="Account">
+          <TouchableOpacity
+            style={[styles.logoutButton, { marginVertical: 4 }]}
+            onPress={handleLogout}
+          >
+            <Text style={styles.buttonText}>Logout</Text>
+          </TouchableOpacity>
+        </NestedCard.Section>
+      </NestedCard>
+
     </View>
   );
 };

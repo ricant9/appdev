@@ -1,4 +1,4 @@
-package com.kent
+package com.grooming
 
 import android.os.Bundle
 import com.swmansion.rnscreens.fragment.restoration.RNScreensFragmentFactory

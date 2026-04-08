@@ -3,7 +3,7 @@ import {
   LOGIN_REQUEST, 
   LOGIN_SUCCESS, 
   LOGIN_FAILURE,
-  REGISTER_REQUEST,
+  REGISTER_REQUEST,   
   REGISTER_SUCCESS,
   REGISTER_FAILURE,
   GET_USER_REQUEST,
@@ -27,10 +27,7 @@ function* loginSaga(action) {
         user: result.user || null
       } 
     });
-    
-    // Optionally fetch user after login
-    yield put({ type: GET_USER_REQUEST });
-    
+
   } catch (error) {
     yield put({ 
       type: LOGIN_FAILURE, 
