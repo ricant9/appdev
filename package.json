@@ -1,5 +1,5 @@
 {
-  "name": "grooming",
+  "name": "sweet-scoops",
   "version": "0.0.1",
   "private": true,
   "scripts": {
@@ -12,7 +12,8 @@
   "dependencies": {
     "@react-native-async-storage/async-storage": "^2.2.0",
     "@react-native/new-app-screen": "0.84.0",
-    "@react-navigation/native": "^7.1.33",
+    "@react-navigation/bottom-tabs": "^7.15.9",
+    "@react-navigation/native": "^7.2.2",
     "@react-navigation/native-stack": "^7.13.0",
     "@react-navigation/stack": "^7.8.4",
     "react": "19.2.3",

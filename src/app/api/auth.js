@@ -67,14 +67,14 @@ export async function authLogin({ email, password }) {
 }
 
 // Register API call
-export async function authRegister({ email, password, }) {
+export async function authRegister({ email, password, name, phone }) {
   try {
-    console.log('Attempting registration with:', { email, password });
+    console.log('Attempting registration with:', { email, name });
     
-    const response = await fetch(`${BASE_URL}/register`, {
+    const response = await fetch(`${BASE_URL}/customer/register`, {
       method: 'POST',
       ...defaultOptions,
-      body: JSON.stringify({ email, password }),
+      body: JSON.stringify({ email, password, name, phone }),
     });
     
     const data = await response.json();
@@ -91,7 +91,7 @@ export async function authRegister({ email, password, }) {
   }
 }
 
-// Get current user
+// Get current user profile
 export async function authMe() {
   try {
     const token = await getToken();
@@ -102,7 +102,7 @@ export async function authMe() {
     
     console.log('Fetching user with token:', token.substring(0, 20) + '...');
     
-    const response = await fetch(`${BASE_URL}/me`, {
+    const response = await fetch(`${BASE_URL}/customer/profile`, {
       method: 'GET',
       headers: {
         ...defaultOptions.headers,

@@ -6,12 +6,16 @@ import { useDispatch, useSelector } from 'react-redux';
 import CustomButton from '../../components/CustomButton';
 import CustomTextInput from '../../components/CustomTextInput';
 import { ROUTES } from '../../utils';
+import IMG from '../../utils/images';
 import { REGISTER_REQUEST } from '../../app/reducers/authReducer';
 
 const Register = () => {
+  const [name, setName] = useState('');
   const [emailAdd, setEmailAdd] = useState('');
+  const [phone, setPhone] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [imageError, setImageError] = useState(false);
 
   const navigation = useNavigation();
   const dispatch = useDispatch();
@@ -43,7 +47,7 @@ const Register = () => {
     console.log(`[DATA] Email: ${emailAdd}, Password entered: ${password ? 'Yes' : 'No'}`);
 
     // Validate inputs
-    if (emailAdd === '' || password === '' || confirmPassword === '') {
+    if (name === '' || emailAdd === '' || phone === '' || password === '' || confirmPassword === '') {
       console.log('[VALIDATION] Empty fields detected');
       Alert.alert('Error', 'Please fill in all fields');
       return;
@@ -60,7 +64,7 @@ const Register = () => {
     // Dispatch Redux action
     dispatch({ 
       type: REGISTER_REQUEST, 
-      payload: { email: emailAdd, password } 
+      payload: { email: emailAdd, password, name, phone } 
     });
   };
 
@@ -71,14 +75,25 @@ const Register = () => {
 
   return (
     <ImageBackground
-      source={{ uri: 'https://i.imgur.com/4NJl8sD.jpg' }}
+      source={IMG.CONE_BG}
       style={styles.background}
+      resizeMode="cover"
+      onError={() => setImageError(true)}
     >
-      <View style={styles.overlay} />
+      {imageError && <View style={styles.gradientFallback} />}
+      <View style={[styles.overlay, imageError && styles.blueOverlay]} />
       <View style={styles.formWrapper}>
         <Text style={styles.title}>Create an account</Text>
-        <Text style={styles.subtitle}>Join us to pamper your furry friends</Text>
+        <Text style={styles.subtitle}>Join Sweet Scoops for delicious treats!</Text>
 
+        <CustomTextInput
+          label={'Full Name'}
+          placeholder={'Enter Your Name'}
+          value={name}
+          onChangeText={setName}
+          containerStyle={styles.inputContainer}
+          textStyle={styles.inputText}
+        />
         <CustomTextInput
           label={'Email Address'}
           placeholder={'Enter Email Address'}
@@ -86,6 +101,15 @@ const Register = () => {
           onChangeText={setEmailAdd}
           keyboardType="email-address"
           autoCapitalize="none"
+          containerStyle={styles.inputContainer}
+          textStyle={styles.inputText}
+        />
+        <CustomTextInput
+          label={'Phone Number'}
+          placeholder={'Enter Phone Number'}
+          value={phone}
+          onChangeText={setPhone}
+          keyboardType="phone-pad"
           containerStyle={styles.inputContainer}
           textStyle={styles.inputText}
         />
@@ -135,11 +159,18 @@ const styles = {
     flex: 1,
     width: '100%',
     height: '100%',
-    resizeMode: 'cover',
+    backgroundColor: '#0096C8', // Fallback blue
+  },
+  gradientFallback: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: '#0096C8',
   },
   overlay: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(0,0,0,0.5)',
+    backgroundColor: 'rgba(0,150,200,0.3)',
+  },
+  blueOverlay: {
+    backgroundColor: 'rgba(0,120,180,0.5)', // Darker blue when no image
   },
   formWrapper: {
     flex: 1,
@@ -147,50 +178,62 @@ const styles = {
     padding: 20,
   },
   title: {
-    fontSize: 24,
+    fontSize: 32,
     fontWeight: 'bold',
-    color: '#fff',
+    color: '#4ECDC4',
     textAlign: 'center',
     marginBottom: 8,
   },
   subtitle: {
-    fontSize: 14,
-    color: '#ddd',
+    fontSize: 16,
+    color: '#636E72',
     textAlign: 'center',
-    marginBottom: 20,
+    marginBottom: 30,
   },
   inputContainer: {
-    backgroundColor: '#fff',
-    borderRadius: 8,
-    padding: 10,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 16,
+    padding: 12,
     marginBottom: 15,
+    borderWidth: 2,
+    borderColor: '#E0F7F5',
   },
   inputText: {
-    color: '#000',
+    color: '#2D3436',
+    fontSize: 16,
   },
   button: {
-    backgroundColor: '#28a745',
-    borderRadius: 8,
-    paddingVertical: 12,
-    marginTop: 10,
+    backgroundColor: '#4ECDC4',
+    borderRadius: 16,
+    paddingVertical: 14,
+    marginTop: 20,
+    shadowColor: '#4ECDC4',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 8,
+    elevation: 5,
   },
   buttonText: {
     color: '#fff',
     fontWeight: 'bold',
     textAlign: 'center',
+    fontSize: 16,
   },
   footerLinks: {
     flexDirection: 'row',
     justifyContent: 'center',
-    marginTop: 20,
+    marginTop: 25,
   },
   footerText: {
-    color: '#fff',
+    color: '#636E72',
     marginRight: 5,
+    fontSize: 14,
   },
   linkText: {
-    color: '#ffcc00',
+    color: '#4ECDC4',
+    fontWeight: 'bold',
     textDecorationLine: 'underline',
+    fontSize: 14,
   },
 };
 

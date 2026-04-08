@@ -28,6 +28,9 @@ function* loginSaga(action) {
       } 
     });
 
+    // Fetch user profile after successful login
+    yield put({ type: GET_USER_REQUEST });
+
   } catch (error) {
     yield put({ 
       type: LOGIN_FAILURE, 
